@@ -317,3 +317,124 @@ body{
     box-shadow:
     0 0 15px rgba(139,0,0,0.8);
 }
+
+/* ========================= */
+/* TABLETS */
+/* ========================= */
+
+@media (max-width: 1200px){
+
+    #cont{
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .detail-card{
+        width: 90%;
+    }
+
+    .poster-box{
+        width: 350px;
+        height: 520px;
+    }
+
+    .info-box{
+        width: 500px;
+    }
+
+}
+
+/* ========================= */
+/* SMALL TABLETS */
+/* ========================= */
+
+@media (max-width: 900px){
+
+    .logo{
+        font-size: 2rem;
+        padding: 0 15px;
+    }
+
+    #cont{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail-card{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .poster-box{
+        width: 320px;
+        height: 480px;
+    }
+
+    .info-box{
+        width: 90%;
+    }
+
+    .info-box h1{
+        font-size: 1.7rem;
+    }
+
+}
+
+@media (max-width: 600px){
+
+    .logo{
+        font-size: 1.5rem;
+        letter-spacing: 2px;
+        padding: 0 10px;
+    }
+
+    #search{
+        width: 90%;
+    }
+
+    #button{
+        width: 90%;
+    }
+
+    #cont{
+        grid-template-columns: 1fr;
+        width: 90%;
+    }
+
+    .card img{
+        height: 350px;
+    }
+
+    .poster-box{
+        width: 100%;
+        max-width: 300px;
+        height: 430px;
+    }
+
+    .info-box{
+        width: 100%;
+    }
+
+    .info-box h1{
+        font-size: 1.4rem;
+    }
+
+    .stat-box{
+        font-size: 16px;
+    }
+
+    .synopsis-box{
+        height: 220px;
+        font-size: 14px;
+    }
+
+    #back{
+        width: 100%;
+    }
+
+    #refresh{
+        top: 10px;
+        right: 10px;
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+
+}
