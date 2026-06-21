@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANIME SEARCH PROJECT</title>
+    <link rel="stylesheet" href="abyss.css">
+</head>
+<body>
+    <h1 class="logo">ANIME REALM: THE ENTRY TO THE DEPTHS OF ABYSS</h1>
+   <div class="top-section">
+         <input type="text" name="" id="search" placeholder=" desired abyss" style="text-align: center; height: 40px; width: 300px;">
+         <button id="button" style="height: 30px; width: 200px; margin: 20px;">click to dive</button>
+         <button id="refresh">↻ Refresh</button>
+    </div>
+         <div id="cont" ></div>
+         <p></p>
+
+
+<script>
+
+    const div = document.querySelector('#cont');
+    function renderAnime(data){
+            div.innerHTML = "";
+           data.forEach((element,index)=>{
+        
+            div.innerHTML += `
+            <div class="card">
+                <img
+                    src="${element.images.jpg.image_url}"
+                    width="200"
+                >
+                <p>${element.title}</p>
+            </div>
+        `
+    })
+
+    const cards = document.querySelectorAll('.card');
+    cards.forEach((card,index)=>{
+        card.addEventListener('click',function(){
+            detailPage(data[index]);
+        })
+    })
+}
+
+   function detailPage(anime){
+
+        div.innerHTML = `        
+        <div class="detail-card">
+            <div class="poster-box">
+                <img src="${anime.images.jpg.image_url}">
+            </div>
+            <div class="info-box">
+                <h1>${anime.title}</h1>
+                <div class="stat-box">
+                    ⭐ Rating: ${anime.score}
+                </div>
+                <div class="stat-box">
+                    🎬 Episodes: ${anime.episodes}
+                </div>
+                <div class="synopsis-box">
+                    ${anime.synopsis}
+                </div>
+                <button id="back">BACK</button>
+            </div>
+        </div>`;
+
+    document.querySelector('#back').addEventListener('click',function(){
+        loadTopAnime();
+    });
+}
+
+function loadTopAnime(){
+
+    fetch('https://api.jikan.moe/v4/top/anime')
+    .then(async function(response){
+
+        const data1 = await response.json();
+        renderAnime(data1.data);
+
+    })
+    .catch(function(error){
+        console.log(error);
+    });
+}
+
+function searchAnime(name){
+
+    fetch(`https://api.jikan.moe/v4/anime?q=${name}`)
+    .then(async function(response){
+
+        const data1 = await response.json();
+        renderAnime(data1.data);
+    })
+    .catch(function(error){
+        console.log(error);
+    });
+}
+
+document
+.querySelector('#button')
+.addEventListener('click',function(){
+    const animeName = document.querySelector('#search').value.trim();
+    if(animeName === ""){
+        loadTopAnime();
+    }
+    else{
+        searchAnime(animeName);
+    }
+});
+
+loadTopAnime();
+
+document.querySelector('#refresh').addEventListener('click', function(){
+    location.reload();
+    loadTopAnime()
+});
+
+           // will remake n optimise later :)
+</script>
+
+</body>
+
+</html> 
